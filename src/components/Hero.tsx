@@ -1,4 +1,9 @@
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type TouchEvent as ReactTouchEvent,
+} from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
@@ -21,6 +26,8 @@ const HERO_BG_URL = `${import.meta.env.BASE_URL}hero.png`;
 
 export default function Hero() {
   const [opacity, setOpacity] = useState(1);
+  const [pullOffset, setPullOffset] = useState(0);
+  const pullStartY = useRef<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,6 +43,39 @@ export default function Hero() {
     <Box
       id="home"
       component="section"
+      onTouchStart={(event) => {
+        if (window.scrollY <= 0) {
+          pullStartY.current = event.touches[0]?.clientY ?? null;
+        }
+      }}
+      onTouchMove={(event: ReactTouchEvent<HTMLDivElement>) => {
+        if (pullStartY.current === null || window.scrollY > 0) {
+          return;
+        }
+
+        const currentY = event.touches[0]?.clientY;
+        if (currentY === undefined) {
+          return;
+        }
+
+        const distance = currentY - pullStartY.current;
+        if (distance <= 0) {
+          setPullOffset(0);
+          return;
+        }
+
+        event.preventDefault();
+        const resistance = distance * 0.52;
+        setPullOffset(Math.min(180, resistance));
+      }}
+      onTouchEnd={() => {
+        pullStartY.current = null;
+        setPullOffset(0);
+      }}
+      onTouchCancel={() => {
+        pullStartY.current = null;
+        setPullOffset(0);
+      }}
       sx={{
         position: "relative",
         minHeight: { xs: "100vh", md: "110vh" },
@@ -45,13 +85,14 @@ export default function Hero() {
         pb: { xs: 10, md: 0 },
         overflow: "hidden",
         bgcolor: "background.default",
+        touchAction: "pan-y",
       }}
     >
       {/* Background image layer — fades out on scroll */}
       <Box
         aria-hidden
         sx={{
-          position: "absolute",
+          position: "fixed",
           inset: 0,
           backgroundImage: `linear-gradient(180deg, ${palette.backgroundTint55} 0%, ${palette.backgroundTint85} 100%), url(${HERO_BG_URL})`,
           backgroundSize: "cover",
@@ -62,7 +103,18 @@ export default function Hero() {
         }}
       />
 
-      <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
+      <Container
+        maxWidth="lg"
+        sx={{
+          position: "relative",
+          zIndex: 1,
+          transform: `translateY(${pullOffset}px)`,
+          transition: pullOffset === 0
+            ? "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)"
+            : "none",
+          willChange: "transform",
+        }}
+      >
         <Stack spacing={3} maxWidth={760}>
           <Typography
             variant="h1"
