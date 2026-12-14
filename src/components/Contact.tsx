@@ -21,11 +21,12 @@ export default function Contact() {
       <Container maxWidth="md">
         <Stack alignItems="center" textAlign="center" spacing={2} mb={6}>
           <Typography variant="h2" sx={{ fontSize: { xs: "2rem", md: "2.8rem" } }}>
-            Let's Build Something Together
+            Let's build something meaningful.
           </Typography>
           <Typography variant="body1" color="text.secondary" maxWidth={560}>
-            Currently available for collaboration on ML Research or high-scale Full-Stack
-            projects. Reach out via my social channels or drop an email.
+            Have a business that needs a digital presence, an existing system that needs
+            improvement or an idea to turn into a working product? I am open to technical
+            partnerships, development engagements and software engineering opportunities.
           </Typography>
         </Stack>
 

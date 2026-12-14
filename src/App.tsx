@@ -5,6 +5,7 @@ import theme from "./theme/theme";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Summary from "./components/Summary";
+import Services from "./components/Services";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
@@ -19,6 +20,7 @@ function App() {
       <Box component="main">
         <Hero />
         <Summary />
+        <Services />
         <Projects />
         <Experience />
         <Skills />

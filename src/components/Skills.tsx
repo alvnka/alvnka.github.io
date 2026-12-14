@@ -35,11 +35,35 @@ export default function Skills() {
   const isPausedRef = useRef(false);
 
   const expertiseCategories = [
-    { title: "System Development Tools", items: techStack.development },
-    { title: "Hosting Tools", items: techStack.hosting },
-    { title: "DB Tools", items: techStack.databases },
-    { title: "Storage Tools", items: techStack.storage },
-    { title: "Payment Integrations", items: techStack.payments },
+    {
+      title: "Frontend & Mobile",
+      items: ["React", "React Native", "TypeScript", "JavaScript"],
+    },
+    {
+      title: "Backend Engineering",
+      items: ["Python", "Django", "Node.js", "REST APIs", "Rust"],
+    },
+    {
+      title: "Cloud & Infrastructure",
+      items: ["AWS", "Google Cloud", "Linux", "Nginx", "Production Deployments"],
+    },
+    {
+      title: "Databases & Storage",
+      items: [
+        ...techStack.databases,
+        ...techStack.storage,
+        "Firestore",
+        "Realtime Database",
+      ],
+    },
+    {
+      title: "AI & Automation",
+      items: techStack.ai,
+    },
+    {
+      title: "Payments & Integrations",
+      items: techStack.payments,
+    },
   ];
 
   const moveCategory = (direction: "previous" | "next") => {
@@ -98,15 +122,16 @@ export default function Skills() {
   const activeExpertise = expertiseCategories[activeCategory];
 
   return (
-    <Box id="skills" component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.default" }}>
+    <Box id="skills" component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.paper" }}>
       <Container maxWidth="lg">
         {/* Detailed tech stack */}
         <Stack spacing={1} alignItems="center" textAlign="center" mb={4}>
           <Typography variant="h2" sx={{ fontSize: { xs: "2.2rem", md: "3rem" } }}>
-            Technical Expertise
+            Tools and disciplines behind the work.
           </Typography>
           <Typography variant="body1" color="text.secondary">
-            A comprehensive overview of my technical stack, certifications, and academic background.
+            A practical overview of the technologies and disciplines I use to build,
+            integrate and maintain software.
           </Typography>
         </Stack>
 

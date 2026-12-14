@@ -186,18 +186,18 @@ export default function Projects() {
       component="section"
       sx={{
         py: { xs: 8, md: 12 },
-        bgcolor: "background.default",
+        bgcolor: "background.paper",
         overflow: "hidden",
       }}
     >
       <Container maxWidth="lg">
         <Stack alignItems="center" textAlign="center" spacing={1} mb={{ xs: 4, md: 6 }}>
           <Typography variant="h2" sx={{ fontSize: { xs: "2.2rem", md: "3rem" } }}>
-            Portfolio &amp; Previous Projects
+            Products and systems I've helped bring to life.
           </Typography>
           <Typography variant="body1" color="text.secondary" maxWidth={560}>
-            A selection of production-ready software across mobile, web, backend,
-            financial workflows and logistics.
+            Selected work presented as product stories: the problem, the solution,
+            my contribution and the technologies behind it.
           </Typography>
         </Stack>
 

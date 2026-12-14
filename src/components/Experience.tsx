@@ -27,17 +27,17 @@ const currentRolePulse = keyframes`
 
 export default function Experience() {
   return (
-    <Box id="experience" component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.paper" }}>
+    <Box id="experience" component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.default" }}>
       <Container maxWidth="lg">
         <Typography variant="overline" color="primary.main" fontWeight={700} letterSpacing={2}>
-          CAREER JOURNEY
+          EXPERIENCE
         </Typography>
         <Typography variant="h2" sx={{ fontSize: { xs: "2.2rem", md: "3rem" }, mb: 2 }}>
-          Professional Experience
+          Experience behind the work.
         </Typography>
         <Typography variant="body1" color="text.secondary" maxWidth={620} mb={6}>
-          Bridging the gap between high-level product strategy and low-level architectural
-          execution, with hands-on contributions to full-stack systems and ML research.
+          A track record of taking responsibility across product engineering,
+          established codebases and applied AI research.
         </Typography>
 
         <Stack spacing={4} sx={{ position: "relative" }}>

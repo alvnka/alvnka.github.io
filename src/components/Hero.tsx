@@ -4,7 +4,8 @@ import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
+import NorthEastIcon from "@mui/icons-material/NorthEast";
 import { profile } from "../data/content";
 import { palette } from "../theme/theme";
 
@@ -71,14 +72,25 @@ export default function Hero() {
               color: "text.primary",
             }}
           >
-            {profile.heroTitlePrimary}{" "}
+            {profile.heroTitlePrimary}
             <Box component="span" sx={{ color: "primary.main" }}>
-              · {profile.heroTitleSecondary}
+              {" "}{profile.heroTitleSecondary}
             </Box>
           </Typography>
 
-          <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 400, maxWidth: 600 }}>
+          <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 400, maxWidth: 660 }}>
             {profile.heroSubtitle}
+          </Typography>
+
+          <Typography
+            variant="subtitle2"
+            fontWeight={800}
+            sx={{
+              fontFamily: `"Playfair Display", Georgia, serif`,
+              color: "text.primary",
+            }}
+          >
+            {profile.tagline}
           </Typography>
 
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2} pt={1}>
@@ -86,20 +98,21 @@ export default function Hero() {
               variant="contained"
               color="primary"
               size="large"
-              endIcon={<ArrowForwardIcon />}
+              endIcon={<ArrowDownwardIcon />}
               href="#projects"
               sx={{ fontFamily: `"Playfair Display", Georgia, serif`, fontWeight: 800 }}
             >
-              View Portfolio
+              Explore my work
             </Button>
             <Button
               variant="outlined"
               color="secondary"
               size="large"
+              endIcon={<NorthEastIcon />}
               href="#contact"
               sx={{ fontFamily: `"Playfair Display", Georgia, serif`, fontWeight: 800 }}
             >
-              Get in Touch
+              Let's talk
             </Button>
           </Stack>
         </Stack>

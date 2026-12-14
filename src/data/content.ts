@@ -2,27 +2,63 @@
 
 export const profile = {
   name: "Alvin Ndungu",
-  tagline: "Software Engineer · Backend, Full-Stack & ML Research",
+  tagline: "Software Engineer · Full-Stack Development · Mobile Applications · AI Integration",
   location: "Nairobi, Kenya",
   phone: "+254 799 328 483",
   email: "alvinndunguk@gmail.com",
   linkedin: "https://linkedin.com/in/alvinndunguk",
   github: "https://github.com/alvnka",
   availability: "Available for new challenges",
-  heroTitlePrimary: "Software Engineer",
-  heroTitleSecondary: "Backend, Full-Stack & ML Research",
+  heroTitlePrimary: "Turning ideas into",
+  heroTitleSecondary: "software that works.",
   heroSubtitle:
-    "Engineering high velocity digital solutions with a focus on scalable backend architectures and cutting edge machine learning integration. Transforming complex technical specifications and challenges into elegant, production ready software.",
+    "I'm Alvin Ndungu, a Software Engineer helping businesses get more out of technology by building digital products, applications and systems that solve real-world problems. I work across the product development journey — from understanding requirements and shaping technical solutions to building, integrating and deploying software. Whether you're looking to establish your business online, strengthen an existing engineering team or bring an entirely new product to life, I can help make it happen.",
   summary:
-    "I am a results-driven Software Engineer with 3+ years of experience across the full stack — from scalable backend systems and RESTful APIs to polished mobile, web, and desktop interfaces. I have built and maintained software across healthcare, finance and logistics contexts, integrating AI and other complex capabilities where they create real product value. I am skilled at owning the full product lifecycle from architecture through deployment.",
+    "I am a software engineer and digital product builder with practical experience across web and mobile applications, backend systems, cloud infrastructure and integrations. I can work alongside an existing engineering team or take responsibility for delivering a complete software product.",
   philosophy:
-    " I am a results oriented Software Engineer with over 3 years of experience delivering robust full stack applications. I specialise in translating domain requirements into dependable software, with proven ability across unfamiliar industries, scalable infrastructure and applied AI.",
+    "I build software around real needs, practical constraints and measurable outcomes. My approach combines technical depth with clear communication, so ideas can move from an initial conversation to a dependable working product.",
 };
 
 export const stats = [
-  { value: "3+", label: "Years Experience", caption: "Building scalable software products across mobile, web and backend platforms." },
-  { value: "18K+", label: "App Downloads", caption: "Combined downloads across mobile applications on Google Play and the App Store." },
-  { value: "ML", label: "Deep Research", caption: "Applied model training, data curation and computational research." },
+  { value: "3+", label: "Years Experience", caption: "Building and maintaining software across mobile, web and backend platforms." },
+  { value: "18K+", label: "Mobile Downloads", caption: "Combined downloads across mobile applications on Google Play and the App Store." },
+  { value: "Full Stack", label: "Product Delivery", caption: "From architecture and integrations to deployment and ongoing maintenance." },
+];
+
+export const services = [
+  {
+    title: "Get your business online",
+    description:
+      "Establish a professional digital presence with a website that presents your business clearly and makes it easy for people to enquire or get in touch.",
+    items: [
+      "Business websites and landing pages",
+      "Online business profiles and service showcases",
+      "Contact, enquiry and booking functionality",
+      "Website maintenance and improvements",
+    ],
+  },
+  {
+    title: "Build systems that do more",
+    description:
+      "Improve an existing product or operation through tailored web and mobile applications, backend systems and practical integrations.",
+    items: [
+      "Web and mobile applications",
+      "Business and operational platforms",
+      "Backend systems, APIs and integrations",
+      "Workflow automation and maintenance",
+    ],
+  },
+  {
+    title: "Bring us your idea",
+    description:
+      "Take a product from an early idea to a working system, with one technical partner coordinating the discovery, build and ongoing improvements.",
+    items: [
+      "Requirements and solution planning",
+      "Architecture, UI/UX and development",
+      "Frontend, backend, mobile and infrastructure",
+      "Testing, deployment and maintenance",
+    ],
+  },
 ];
 
 export const skillGroups = [
@@ -39,7 +75,7 @@ export const skillGroups = [
   {
     title: "ML & Research",
     icon: "psychology",
-    skills: ["Model Training", "Data Curation", "scikit-learn", "TensorFlow/Keras", "Biosimulation"],
+    skills: ["Model Training", "Data Curation", "scikit-learn", "TensorFlow/Keras", "AI Research"],
     featured: ["Model Training", "TensorFlow/Keras"],
   },
 ];
@@ -79,6 +115,12 @@ export const techStack = {
     "Apple Pay",
     "M-Pesa",
   ],
+  ai: [
+    "LLM Integrations",
+    "RAG",
+    "AI Assistants",
+    "Workflow Automation",
+  ],
 };
 
 export const experience = [
@@ -100,14 +142,14 @@ export const experience = [
     role: "Software Engineer & Product Manager",
     company: "iZola Limited",
     period: "August 2023 — August 2026",
-    summary: "Mobile and web product engineering across backend systems, AI features and service delivery",
+    summary: "Technical ownership across mobile, backend systems, integrations and production delivery",
     bullets: [
-      "Led end-to-end development of a React Native + Django/Node.js product platform, scaling it to over 18,000 downloads across Google Play and the App Store.",
-      "Architected and maintained RESTful backend services, integrating Stripe and RevenueCat for complex subscription and paywall logic.",
-      "Deployed and managed production infrastructure on AWS EC2 and GCP Compute Engine using Nginx, Gunicorn, and pm2 to achieve consistent uptime.",
-      "Integrated generative AI features including an AI chat assistant directly into the platform, improving user engagement metrics.",
-      "Defined and tracked critical KPIs across the product lifecycle, using data-driven insights to guide feature prioritisation and release planning.",
-      "Conducted peer code reviews, enforced best practices, and maintained high code quality standards across the engineering team.",
+      "Led engineering work across a React Native and backend product platform from development through production.",
+      "Architected and maintained APIs and backend services for subscription and operational workflows.",
+      "Integrated payment, authentication, cloud and monitoring capabilities.",
+      "Supported generative AI features and retrieval workflows within the product.",
+      "Managed release processes and contributed to product decisions, prioritisation and technical architecture.",
+      "Worked across AWS and Google Cloud infrastructure to support dependable deployments.",
     ],
     tags: ["React Native", "Django", "Node.js", "AWS", "GCP", "Stripe"],
   },
@@ -115,15 +157,14 @@ export const experience = [
     role: "ML Research Engineer",
     company: "Vitafluence AI",
     period: "September 2024 — April 2025",
-    summary: "Secondment to the core research team; contributed to applied AI, data and computational research",
+    summary: "Contributed to applied AI research, data preparation and model evaluation",
     bullets: [
-      "Sourced, cleaned, and curated datasets for training and evaluating machine learning models in a healthcare AI context.",
-      "Trained and iterated on ML models, managing experiment tracking and performance evaluation.",
-      "Set up and maintained biosimulation tools as part of the research infrastructure, supporting computational experiments.",
-      "Conducted applied research into AI regulatory compliance and healthcare AI systems, directly informed by EU AI Act requirements.",
-      "Collaborated with the research team to document findings and translate research outputs into actionable engineering recommendations.",
+      "Sourced, cleaned and curated datasets for model training and evaluation.",
+      "Trained and iterated on machine learning models while tracking experiments and performance.",
+      "Contributed to applied research on AI compliance and research documentation.",
+      "Collaborated with a research team to translate findings into practical engineering recommendations.",
     ],
-    tags: ["Model Training", "Data Curation", "Biosimulation", "EU AI Act"],
+    tags: ["Model Training", "Data Curation", "AI Compliance", "EU AI Act"],
   },
 ];
 
@@ -158,7 +199,7 @@ export const allProjects = [
     ],
     impactLabel: "Impact",
     impact:
-      "The application reached over 18,000 downloads across Android and iOS, demonstrating delivery beyond development and into actual user adoption.",
+      "The mobile applications reached over 18,000 combined downloads across Google Play and the Apple App Store.",
     tags: [
       "React Native",
       "TypeScript",
@@ -333,8 +374,9 @@ export const education = [
 
 export const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Experience", href: "#experience" },
+  { label: "Services", href: "#services" },
   { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Capabilities", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];

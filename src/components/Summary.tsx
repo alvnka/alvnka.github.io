@@ -14,15 +14,14 @@ export default function Summary() {
         <Grid container spacing={6}>
           <Grid item xs={12} md={4}>
             <Typography variant="h3" sx={{ fontSize: { xs: "2rem", md: "2.4rem" }, mb: 2 }}>
-              Professional Summary
+              Software engineering,<br />built around outcomes
             </Typography>
             <Box sx={{ width: 56, height: 3, bgcolor: "primary.main", mb: 3 }} />
             <Typography
               variant="body1"
               sx={{ fontStyle: "italic", color: "text.secondary", fontSize: "1.05rem" }}
             >
-              "Driving technical rigor through architectural excellence and research-backed
-              implementation."
+              "I build software, solve technical problems, and help turn ideas into working products."
             </Typography>
           </Grid>
 
