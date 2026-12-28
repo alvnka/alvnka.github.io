@@ -12,6 +12,8 @@ import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ScrollCompanion from "./components/ScrollCompanion";
+import BootSequence from "./components/BootSequence";
 
 function App() {
   return (
@@ -21,26 +23,32 @@ function App() {
         styles={{
           "*": {
             scrollbarWidth: "thin",
-            scrollbarColor: `${palette.maroon} ${palette.background}`,
+            scrollbarColor: `${palette.blue} ${palette.ink}`,
           },
           "*::-webkit-scrollbar": {
             width: 10,
             height: 10,
           },
           "*::-webkit-scrollbar-track": {
-            background: palette.background,
+            background: palette.ink,
           },
           "*::-webkit-scrollbar-thumb": {
-            background: palette.maroon,
+            background: palette.blue,
             borderRadius: 999,
             border: `3px solid ${palette.background}`,
           },
           "*::-webkit-scrollbar-thumb:hover": {
-            background: palette.maroonDark,
+            background: palette.blueDark,
+          },
+          "::selection": {
+            background: palette.blue,
+            color: palette.surface,
           },
         }}
       />
+      <BootSequence />
       <Navbar />
+      <ScrollCompanion />
       <Box component="main">
         <Hero />
         <Summary />

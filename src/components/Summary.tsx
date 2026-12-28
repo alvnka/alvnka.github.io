@@ -1,88 +1,83 @@
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
-import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import { profile, stats } from "../data/content";
+import { palette } from "../theme/theme";
 
 export default function Summary() {
   return (
-    <Box component="section" sx={{ bgcolor: "background.paper", py: { xs: 8, md: 12 } }}>
-      <Container maxWidth="lg">
-        <Grid container spacing={6}>
-          <Grid item xs={12} md={4}>
-            <Typography variant="h3" sx={{ fontSize: { xs: "2rem", md: "2.4rem" }, mb: 2 }}>
-              Software engineering,<br />built around outcomes
-            </Typography>
-            <Box sx={{ width: 56, height: 3, bgcolor: "primary.main", mb: 3 }} />
-            <Typography
-              variant="body1"
-              sx={{ fontStyle: "italic", color: "text.secondary", fontSize: "1.05rem" }}
-            >
-              "I build software, solve technical problems, and help turn ideas into working products."
-            </Typography>
-          </Grid>
+    <Box
+      id="about"
+      component="section"
+      sx={{
+        position: "relative",
+        overflow: "hidden",
+        px: { xs: 3, sm: 5, md: 7, lg: 10 },
+        py: { xs: 8, md: 11 },
+        bgcolor: palette.background,
+        borderBottom: `1px solid ${palette.outline}`,
+        color: palette.navy,
+      }}
+    >
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "1.1fr 0.9fr" },
+          gap: { xs: 5, md: 10 },
+          alignItems: "end",
+        }}
+      >
+        <Box>
+          <Typography
+            sx={{
+              mb: 2,
+              color: palette.blue,
+              fontSize: 11,
+              fontWeight: 800,
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
+            }}
+          >
+            01 // Profile
+          </Typography>
+          <Typography
+            component="h2"
+            sx={{
+              m: 0,
+              maxWidth: "12ch",
+              fontSize: { xs: "3rem", md: "5.5rem" },
+              lineHeight: 0.92,
+              letterSpacing: "-0.07em",
+            }}
+          >
+            Built around outcomes.
+          </Typography>
+        </Box>
 
-          <Grid item xs={12} md={8}>
-            <Stack spacing={3} justifyContent={"center"} alignItems={'center'}>
-              <Paper
-                variant="outlined"
-                sx={{ p: { xs: 3, md: 4 }, borderRadius: 3, bgcolor: "background.default" }}
-              >
-                <Stack direction="row" spacing={1.5} alignItems="center" mb={1.5}>
-                  <AutoAwesomeIcon color="primary" fontSize="small" />
-                  <Typography variant="h6" fontWeight={700}>
-                    Engineering Philosophy
-                  </Typography>
-                </Stack>
-                <Typography variant="body1" color="text.secondary" lineHeight={1.8}>
-                  {profile.philosophy}
+        <Stack spacing={3}>
+          <Typography sx={{ maxWidth: 560, color: palette.navySoft, lineHeight: 1.75, fontSize: { xs: "1rem", md: "1.12rem" } }}>
+            {profile.philosophy}
+          </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+              borderTop: `1px solid ${palette.outline}`,
+            }}
+          >
+            {stats.map((stat) => (
+              <Box key={stat.label} sx={{ py: 2.5, pr: 2, borderRight: `1px solid ${palette.outline}` }}>
+                <Typography sx={{ color: palette.blue, fontSize: { xs: "1.2rem", md: "1.55rem" }, fontWeight: 850, letterSpacing: "-0.04em" }}>
+                  {stat.value}
                 </Typography>
-              </Paper>
-              <Grid container spacing={3} px={3}>
-                {stats.map((stat) => (
-                  <Grid key={stat.label} item xs={12} sm={4}>
-                    <Paper
-                      variant="outlined"
-                      sx={{
-                        p: 3,
-                        height: "100%",
-                        borderRadius: 3,
-                        bgcolor: "background.default",
-                        textAlign: "center",
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <Typography
-                        variant="h4"
-                        color="primary.main"
-                        sx={{ fontFamily: "inherit", fontWeight: 800 }}
-                      >
-                        {stat.value}
-                      </Typography>
-                      <Typography variant="subtitle2" fontWeight={700} sx={{ mt: 0.5 }}>
-                        {stat.label.toUpperCase()}
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        color="text.secondary"
-                        sx={{ mt: 0.5, maxWidth: 260, mx: "auto" }}
-                      >
-                        {stat.caption}
-                      </Typography>
-                    </Paper>
-                  </Grid>
-                ))}
-              </Grid>
-            </Stack>
-          </Grid>
-        </Grid>
-      </Container>
+                <Typography sx={{ mt: 0.5, fontSize: 10, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+                  {stat.label}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+        </Stack>
+      </Box>
     </Box>
   );
 }

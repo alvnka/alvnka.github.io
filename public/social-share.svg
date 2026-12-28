@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#fbf4f2"/>
+  <rect x="0" y="0" width="720" height="630" fill="#fbf4f2"/>
+  <rect x="720" y="0" width="480" height="630" fill="#090909"/>
+  <path d="M720 0v630" stroke="#3478f6" stroke-width="2"/>
+  <text x="72" y="82" fill="#161c2d" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing="4">ALVIN NDUNGU / SOFTWARE ENGINEER</text>
+  <text x="72" y="220" fill="#161c2d" font-family="Inter, Arial, sans-serif" font-size="86" font-weight="900" letter-spacing="-6">IDEAS INTO</text>
+  <text x="72" y="318" fill="#3478f6" font-family="Inter, Arial, sans-serif" font-size="86" font-weight="900" letter-spacing="-6">SOFTWARE</text>
+  <text x="72" y="500" fill="#3a4255" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="500">Web · Mobile · Backend · AI</text>
+  <text x="72" y="548" fill="#161c2d" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">NAIROBI, KENYA</text>
+  <circle cx="950" cy="245" r="168" fill="#3478f6" opacity="0.12"/>
+  <circle cx="950" cy="245" r="118" fill="#3478f6" opacity="0.20"/>
+  <circle cx="950" cy="245" r="68" fill="#3478f6"/>
+  <path d="M950 177v136M882 245h136" stroke="#fbf4f2" stroke-width="8" opacity="0.95"/>
+  <rect x="792" y="560" width="336" height="38" rx="19" fill="#090909" stroke="#3478f6"/>
+  <text x="960" y="585" fill="#fbf4f2" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="2">ALVNKA.GITHUB.IO</text>
+</svg>

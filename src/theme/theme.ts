@@ -1,11 +1,32 @@
 import { createTheme } from "@mui/material/styles";
 
 // Palette derived from the "Kinetic Engineering" design reference:
-// cream/off-white surfaces, deep navy text, deep maroon/red accent.
+// cream/off-white surfaces, deep navy text, and a clear blue accent.
 export const palette = {
   background: "#FBF4F2",
   backgroundAlt: "#F3ECE9",
   surface: "#FFFFFF",
+  ink: "#090909",
+  inkSoft: "#111111",
+  inkRaised: "#171717",
+  inkBorder: "#303030",
+  inkText: "#FFFFFF",
+  inkMuted: "#C4C7CC",
+  rule: "#1F1F1F",
+  blue: "#3478F6",
+  blueBright: "#67A0FF",
+  blueDark: "#1F5FD3",
+  blueTint08: "rgba(52,120,246,0.08)",
+  blueTint16: "rgba(52,120,246,0.16)",
+  blueTint28: "rgba(52,120,246,0.28)",
+  inkTint72: "rgba(9,9,9,0.72)",
+  inkTint88: "rgba(9,9,9,0.88)",
+  inkTextTint12: "rgba(244,241,237,0.12)",
+  inkTextTint18: "rgba(244,241,237,0.18)",
+  inkTextTint72: "rgba(244,241,237,0.72)",
+  creamTint08: "rgba(251,244,242,0.08)",
+  creamTint72: "rgba(251,244,242,0.72)",
+  creamTint92: "rgba(251,244,242,0.92)",
   navy: "#161C2D",
   navySoft: "#3A4255",
   maroon: "#9C1C32",
@@ -84,8 +105,8 @@ const theme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: palette.maroon,
-      dark: palette.maroonDark,
+      main: palette.blue,
+      dark: palette.blueDark,
       contrastText: palette.surface,
     },
     secondary: {
@@ -104,9 +125,9 @@ const theme = createTheme({
   },
   typography: {
     fontFamily: `"Inter", "Helvetica Neue", Arial, sans-serif`,
-    h1: { fontFamily: `"Playfair Display", Georgia, serif`, fontWeight: 800 },
-    h2: { fontFamily: `"Playfair Display", Georgia, serif`, fontWeight: 800 },
-    h3: { fontFamily: `"Playfair Display", Georgia, serif`, fontWeight: 700 },
+    h1: { fontFamily: `"Rubik Glitch", "Inter", "Helvetica Neue", Arial, sans-serif`, fontWeight: 400, letterSpacing: "-0.04em" },
+    h2: { fontFamily: `"Rubik Glitch", "Inter", "Helvetica Neue", Arial, sans-serif`, fontWeight: 400, letterSpacing: "-0.035em" },
+    h3: { fontFamily: `"Inter", "Helvetica Neue", Arial, sans-serif`, fontWeight: 800, letterSpacing: "-0.04em" },
     h4: { fontWeight: 700 },
     button: { textTransform: "none", fontWeight: 600 },
   },

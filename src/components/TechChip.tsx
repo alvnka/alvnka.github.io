@@ -82,8 +82,8 @@ export default function TechChip({
     Object.entries(techStyles).find(([key]) => normalizedLabel.includes(key))?.[1];
   const style = directMatch || {
     icon: <HiOutlineCog />,
-    color: palette.navySoft,
-    tint: palette.backgroundAlt,
+    color: palette.inkMuted,
+    tint: palette.inkRaised,
   };
 
   return (
@@ -105,8 +105,8 @@ export default function TechChip({
       variant="outlined"
       sx={{
         borderColor: style.color,
-        bgcolor: style.tint,
-        color: "text.primary",
+        bgcolor: palette.inkRaised,
+        color: palette.inkText,
         fontWeight: 600,
         px: 0.65,
         py: 0.45,

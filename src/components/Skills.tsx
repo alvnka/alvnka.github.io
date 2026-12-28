@@ -7,7 +7,6 @@ import {
 import { keyframes } from "@mui/system";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
@@ -15,12 +14,9 @@ import IconButton from "@mui/material/IconButton";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
-import SchoolIcon from "@mui/icons-material/School";
-import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
-import { techStack, certifications, education } from "../data/content";
+import { techStack } from "../data/content";
 import TechChip from "./TechChip";
 import { palette } from "../theme/theme";
-import abstractBackgroundUrl from "../assets/abstract-background.jpg";
 
 const expertiseReveal = keyframes`
   from { opacity: 0.25; transform: translateX(24px); }
@@ -122,213 +118,145 @@ export default function Skills() {
   const activeExpertise = expertiseCategories[activeCategory];
 
   return (
-    <Box id="skills" component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.paper" }}>
+    <Box
+      id="skills"
+      component="section"
+      sx={{
+        py: { xs: 8, md: 12 },
+        px: { xs: 3, sm: 5, md: 7, lg: 10 },
+        bgcolor: palette.ink,
+        color: palette.inkText,
+        borderTop: `1px solid ${palette.inkTextTint12}`,
+      }}
+    >
       <Container maxWidth="lg">
         {/* Detailed tech stack */}
-        <Stack spacing={1} alignItems="center" textAlign="center" mb={4}>
-          <Typography variant="h2" sx={{ fontSize: { xs: "2.2rem", md: "3rem" } }}>
-            Tools and disciplines behind the work.
+        <Stack spacing={1} alignItems="flex-start" textAlign="left" mb={4}>
+          <Typography sx={{ color: palette.blue, fontSize: 11, fontWeight: 800, letterSpacing: "0.18em", textTransform: "uppercase" }}>
+            05 // Capabilities
           </Typography>
-          <Typography variant="body1" color="text.secondary">
+          <Typography variant="h2" sx={{ fontSize: { xs: "3rem", md: "5.5rem" }, color: palette.inkText, lineHeight: 0.92 }}>
+            Tools and disciplines.
+          </Typography>
+          <Typography variant="body1" sx={{ color: palette.inkMuted }}>
             A practical overview of the technologies and disciplines I use to build,
             integrate and maintain software.
           </Typography>
         </Stack>
 
-        <Box mb={8}>
-          <Box
-            onPointerDown={handlePointerDown}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={() => {
-              dragStartX.current = null;
-              setIsTouchHeld(false);
-            }}
-            onMouseEnter={() => setIsMouseHovered(true)}
-            onMouseLeave={() => setIsMouseHovered(false)}
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "260px 1fr" },
+            minHeight: { xs: "auto", md: 380 },
+            border: `1px solid ${palette.inkTextTint18}`,
+            bgcolor: palette.inkSoft,
+          }}
+        >
+          <Stack
             sx={{
-              touchAction: "pan-y",
-              userSelect: "none",
+              borderRight: { xs: "none", md: `1px solid ${palette.inkTextTint18}` },
+              borderBottom: { xs: `1px solid ${palette.inkTextTint18}`, md: "none" },
             }}
           >
-            <Paper
-              variant="outlined"
-              sx={{
-                minHeight: { xs: 300, sm: 330 },
-                height: { xs: 300, sm: 330 },
-                p: { xs: 3, sm: 4 },
-                borderRadius: 4,
-                position: "relative",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "center",
-                alignItems: "center",
-                textAlign: "center",
-                overflow: "hidden",
-                backgroundImage:
-                  `linear-gradient(135deg, ${palette.navyTint22}, ${palette.maroonTint08}), url(${abstractBackgroundUrl})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                border: `1px solid ${palette.surfaceTint72}`,
-                boxShadow: `0 18px 50px ${palette.navyShadow18}`,
-                "&::before": {
-                  content: '""',
-                  position: "absolute",
-                  inset: 0,
-                  zIndex: 0,
-                  backdropFilter: "blur(10px)",
-                  WebkitBackdropFilter: "blur(10px)",
-                  background:
-                    `linear-gradient(135deg, ${palette.backgroundTint20}, ${palette.navyTint22})`,
-                },
-              }}
-            >
+            {expertiseCategories.map((category, index) => (
               <Box
-                key={activeExpertise.title}
+                component="button"
+                type="button"
+                key={category.title}
+                onClick={() => setActiveCategory(index)}
                 sx={{
-                  position: "relative",
-                  zIndex: 1,
-                  width: { xs: "100%", sm: "min(760px, 88%)" },
-                  p: { xs: 2.5, sm: 3.5 },
-                  borderRadius: 3,
-                  bgcolor: palette.surfaceTint94,
-                  border: `1px solid ${palette.surfaceTint72}`,
-                  backdropFilter: "blur(8px)",
-                  WebkitBackdropFilter: "blur(8px)",
-                  boxShadow: `0 16px 40px ${palette.navyShadow18}`,
-                  animation: `${expertiseReveal} 320ms ease-out`,
+                  minHeight: { xs: 48, md: "calc(380px / 6)" },
+                  px: 2.5,
+                  textAlign: "left",
+                  border: 0,
+                  borderBottom: index === expertiseCategories.length - 1
+                    ? "none"
+                    : `1px solid ${palette.inkTextTint12}`,
+                  bgcolor: index === activeCategory ? palette.blue : palette.inkSoft,
+                  color: index === activeCategory ? palette.ink : palette.inkMuted,
+                  cursor: "pointer",
+                  fontFamily: `"JetBrains Mono", monospace`,
+                  fontSize: 10,
+                  fontWeight: 700,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  transition: "background 180ms ease, color 180ms ease",
+                  "&:hover": {
+                    bgcolor: index === activeCategory ? palette.blueBright : palette.inkRaised,
+                    color: index === activeCategory ? palette.ink : palette.inkText,
+                  },
                 }}
               >
-                <Typography variant="h5" fontWeight={800} mb={3}>
-                  {activeExpertise.title}
-                </Typography>
-                <Stack
-                  direction="row"
-                  spacing={1}
-                  useFlexGap
-                  flexWrap="wrap"
-                  justifyContent="center"
-                  maxWidth={760}
-                >
-                  {activeExpertise.items.map((item) => (
-                    <TechChip key={item} label={item} size="medium" />
-                  ))}
-                </Stack>
+                {String(index + 1).padStart(2, "0")} / {category.title}
               </Box>
-            </Paper>
-          </Box>
-
-          <Stack
-            direction="row"
-            alignItems="center"
-            justifyContent="center"
-            spacing={2}
-            mt={2.5}
-          >
-            <IconButton
-              aria-label="Previous expertise category"
-              onClick={() => moveCategory("previous")}
-              sx={{
-                bgcolor: "background.paper",
-                border: "1px solid",
-                borderColor: "divider",
-              }}
-            >
-              <ArrowBackIcon />
-            </IconButton>
-
-            <Stack direction="row" spacing={1} alignItems="center">
-              {expertiseCategories.map((category, index) => (
-                <Box
-                  component="button"
-                  type="button"
-                  key={category.title}
-                  aria-label={`Show ${category.title}`}
-                  aria-current={index === activeCategory ? "page" : undefined}
-                  onClick={() => setActiveCategory(index)}
-                  sx={{
-                    width: index === activeCategory ? 12 : 8,
-                    height: index === activeCategory ? 12 : 8,
-                    p: 0,
-                    border: 0,
-                    borderRadius: "50%",
-                    cursor: "pointer",
-                    bgcolor:
-                      index === activeCategory ? "primary.main" : palette.navyTint22,
-                    transition: "all 180ms ease",
-                  }}
-                />
-              ))}
-            </Stack>
-
-            <IconButton
-              aria-label="Next expertise category"
-              onClick={() => moveCategory("next")}
-              sx={{
-                bgcolor: "primary.main",
-                color: palette.surface,
-                "&:hover": { bgcolor: "primary.dark" },
-              }}
-            >
-              <ArrowForwardIcon />
-            </IconButton>
+            ))}
           </Stack>
+
+          <Box
+            key={activeExpertise.title}
+            sx={{
+              position: "relative",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              minHeight: { xs: 300, md: 380 },
+              p: { xs: 3, md: 5 },
+              overflow: "hidden",
+              animation: `${expertiseReveal} 320ms ease-out`,
+            }}
+          >
+            <Box
+              sx={{
+                position: "absolute",
+                right: -40,
+                top: -80,
+                width: 220,
+                height: 220,
+                borderRadius: "50%",
+                border: `1px solid ${palette.blueTint28}`,
+                boxShadow: `0 0 80px ${palette.blueTint08}`,
+                pointerEvents: "none",
+              }}
+            />
+            <Typography
+              component="p"
+              sx={{
+                m: 0,
+                color: palette.blue,
+                fontFamily: `"JetBrains Mono", monospace`,
+                fontSize: 10,
+                fontWeight: 700,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+              }}
+            >
+              Discipline / {String(activeCategory + 1).padStart(2, "0")}
+            </Typography>
+            <Box>
+              <Typography
+                component="h3"
+                sx={{
+                  m: 0,
+                  mb: 3,
+                  fontFamily: `"Rubik Glitch", "Inter", "Helvetica Neue", Arial, sans-serif`,
+                  color: palette.inkText,
+                  fontSize: { xs: "2.2rem", md: "3.8rem" },
+                  lineHeight: 0.95,
+                  letterSpacing: "-0.06em",
+                }}
+              >
+                {activeExpertise.title}
+              </Typography>
+              <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+                {activeExpertise.items.map((item) => (
+                  <TechChip key={item} label={item} size="medium" />
+                ))}
+              </Stack>
+            </Box>
+          </Box>
         </Box>
 
-        {/* Education & Certifications */}
-        <Grid container spacing={4}>
-          <Grid item xs={12} md={6}>
-            <Stack direction="row" spacing={1} alignItems="center" mb={3}>
-              <SchoolIcon color="primary" />
-              <Typography variant="h5" fontWeight={700}>
-                Education
-              </Typography>
-            </Stack>
-            <Stack spacing={3}>
-              {education.map((ed) => (
-                <Box key={ed.title} sx={{ pl: 2, borderLeft: "2px solid", borderColor: "primary.main" }}>
-                  <Typography variant="caption" color="primary.main" fontWeight={700}>
-                    {ed.period}
-                  </Typography>
-                  <Typography variant="subtitle1" fontWeight={700}>
-                    {ed.title}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    {ed.institution}
-                  </Typography>
-                  {ed.description && (
-                    <Typography variant="body2" color="text.secondary">
-                      {ed.description}
-                    </Typography>
-                  )}
-                </Box>
-              ))}
-            </Stack>
-          </Grid>
-
-          <Grid item xs={12} md={6}>
-            <Stack direction="row" spacing={1} alignItems="center" mb={3}>
-              <WorkspacePremiumIcon color="primary" />
-              <Typography variant="h5" fontWeight={700}>
-                Certifications
-              </Typography>
-            </Stack>
-            <Stack spacing={2}>
-              {certifications.map((cert) => (
-                <Paper key={cert.title} variant="outlined" sx={{ p: 2.5, borderRadius: 3 }}>
-                  <Typography variant="subtitle1" fontWeight={700}>
-                    {cert.title}
-                  </Typography>
-                  <Typography variant="body2" color="primary.main" fontWeight={600}>
-                    {cert.issuer} · {cert.date}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" mt={0.5}>
-                    {cert.description}
-                  </Typography>
-                </Paper>
-              ))}
-            </Stack>
-          </Grid>
-        </Grid>
       </Container>
     </Box>
   );

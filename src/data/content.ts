@@ -12,7 +12,7 @@ export const profile = {
   heroTitlePrimary: "Turning ideas into",
   heroTitleSecondary: "software that works.",
   heroSubtitle:
-    "I'm Alvin Ndungu, a Software Engineer helping businesses get more out of technology by building digital products, applications and systems that solve real-world problems. I work across the product development journey — from understanding requirements and shaping technical solutions to building, integrating and deploying software. Whether you're looking to establish your business online, strengthen an existing engineering team or bring an entirely new product to life, I can help make it happen.",
+    "I'm Alvin, a software engineer building digital products, mobile applications and systems that solve real-world problems — from the first idea through launch.",
   summary:
     "I am a software engineer and digital product builder with practical experience across web and mobile applications, backend systems, cloud infrastructure and integrations. I can work alongside an existing engineering team or take responsibility for delivering a complete software product.",
   philosophy:
@@ -345,32 +345,6 @@ export const projects = [
     number: String(index + 1).padStart(2, "0"),
   };
 });
-
-export const certifications = [
-  {
-    title: "EU AI Act Essentials",
-    issuer: "KI-Campus (Stifterverband)",
-    date: "April 2025",
-    description:
-      "Covers EU AI Act fundamentals, risk classification, stakeholder obligations, implementation timelines, and practical compliance scenarios.",
-  },
-  {
-    title: "ICDL Certificate",
-    issuer: "Daystar University",
-    date: "August 2019",
-    description:
-      "Covered Microsoft Office suite, desktop publishing principles, and introductory .NET development for desktop applications.",
-  },
-];
-
-export const education = [
-  {
-    period: "Sep 2019 — Dec 2023",
-    title: "B.Sc. Computer Science",
-    institution: "Kabarak University",
-    description: "Second Class",
-  },
-];
 
 export const navLinks = [
   { label: "Home", href: "#home" },

@@ -1,496 +1,285 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type PointerEvent as ReactPointerEvent,
-} from "react";
-import { keyframes } from "@mui/system";
+import { useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
-import Paper from "@mui/material/Paper";
-import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import IconButton from "@mui/material/IconButton";
-import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
-import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import { projects } from "../data/content";
 import { palette } from "../theme/theme";
 import TechChip from "./TechChip";
+import nauliImage from "../assets/projects/nauli-screenshot.jpg";
+import returnTripImage from "../assets/projects/project-returntrip.jpg";
+import xaidiImage from "../assets/projects/Xaidi.webp";
+import izolaImage from "../assets/projects/project-izola.jpg";
 
-const PROJECT_BACKGROUND_URL = `${import.meta.env.BASE_URL}hero.png`;
-
-const nextPage = keyframes`
-  from { opacity: 0.4; transform: translateY(26px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-`;
-
-const previousPage = keyframes`
-  from { opacity: 0.4; transform: translateY(-26px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-`;
-
-const frostedPulse = keyframes`
-  0%, 100% {
-    opacity: 0.72;
-  }
-  50% {
-    opacity: 0.92;
-  }
-`;
+const projectImages: Record<string, string> = {
+  Nauli: nauliImage,
+  ReturnTrip: returnTripImage,
+  Xaidi: xaidiImage,
+  iZola: izolaImage,
+};
 
 export default function Projects() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [dragOffset, setDragOffset] = useState(0);
-  const [direction, setDirection] = useState<"next" | "previous">("next");
-  const [isDragging, setIsDragging] = useState(false);
-  const [isMouseHovered, setIsMouseHovered] = useState(false);
-  const [isPointerHeld, setIsPointerHeld] = useState(false);
-  const [isCardScrolling, setIsCardScrolling] = useState(false);
-  const isPausedRef = useRef(false);
-  const scrollPauseTimerRef = useRef<number | null>(null);
-  const scrollPauseActiveRef = useRef(false);
-
-  const dragRef = useRef({
-    active: false,
-    startY: 0,
-    startTime: 0,
-    lastY: 0,
-    lastTime: 0,
-  });
-
-  const activeProject = projects[activeIndex];
-  const isCardPaused = isMouseHovered || isPointerHeld || isCardScrolling;
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    isPausedRef.current = isCardPaused;
-  }, [isCardPaused]);
-
-  const pauseWhileScrolling = (duration = 1800) => {
-    scrollPauseActiveRef.current = true;
-    setIsCardScrolling(true);
-
-    if (scrollPauseTimerRef.current !== null) {
-      window.clearTimeout(scrollPauseTimerRef.current);
-      scrollPauseActiveRef.current = false;
-    }
-
-    scrollPauseTimerRef.current = window.setTimeout(() => {
-      scrollPauseActiveRef.current = false;
-      setIsCardScrolling(false);
-      scrollPauseTimerRef.current = null;
-    }, duration);
-  };
-
-  useEffect(() => {
-    if (isCardPaused) {
-      return;
-    }
-
-    const autoAdvanceTimer = window.setInterval(() => {
-      if (isPausedRef.current) {
-        return;
-      }
-      setDirection("next");
-      setDragOffset(0);
-      setActiveIndex((currentIndex) => (currentIndex + 1) % projects.length);
-    }, 8000);
-
-    return () => window.clearInterval(autoAdvanceTimer);
-  }, [isCardPaused]);
-
-  useEffect(() => {
+    const updateProgress = () => {
+      if (!sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      const travel = rect.height - window.innerHeight;
+      const next = travel <= 0 ? 0 : Math.min(1, Math.max(0, -rect.top / travel));
+      setProgress(next);
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
     return () => {
-      if (scrollPauseTimerRef.current !== null) {
-        window.clearTimeout(scrollPauseTimerRef.current);
-      }
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
     };
   }, []);
 
-  const moveToPage = (nextDirection: "next" | "previous") => {
-    setDirection(nextDirection);
-    setDragOffset(0);
-
-    setActiveIndex((currentIndex) => {
-      if (nextDirection === "next") {
-        return (currentIndex + 1) % projects.length;
-      }
-
-      return (currentIndex - 1 + projects.length) % projects.length;
+  const scrollRail = (direction: "previous" | "next") => {
+    const rail = railRef.current;
+    if (!rail) return;
+    rail.scrollBy({
+      left: direction === "next" ? rail.clientWidth * 0.78 : -rail.clientWidth * 0.78,
+      behavior: "smooth",
     });
-  };
-
-  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setIsPointerHeld(true);
-    dragRef.current = {
-      active: true,
-      startY: event.clientY,
-      startTime: event.timeStamp,
-      lastY: event.clientY,
-      lastTime: event.timeStamp,
-    };
-    setIsDragging(true);
-  };
-
-  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) {
-      return;
-    }
-
-    const offset = event.clientY - dragRef.current.startY;
-    setDragOffset(Math.max(-220, Math.min(220, offset)));
-    dragRef.current.lastY = event.clientY;
-    dragRef.current.lastTime = event.timeStamp;
-  };
-
-  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) {
-      return;
-    }
-
-    const finalOffset = event.clientY - dragRef.current.startY;
-    const elapsed = Math.max(event.timeStamp - dragRef.current.startTime, 1);
-    const velocity = finalOffset / elapsed;
-    const shouldChangePage =
-      Math.abs(finalOffset) > 72 ||
-      (Math.abs(finalOffset) > 28 && Math.abs(velocity) > 0.55);
-
-    dragRef.current.active = false;
-    setIsDragging(false);
-    setIsPointerHeld(false);
-
-    if (scrollPauseActiveRef.current) {
-      setDragOffset(0);
-      return;
-    }
-
-    if (shouldChangePage) {
-      moveToPage(finalOffset < 0 ? "next" : "previous");
-      return;
-    }
-
-    setDragOffset(0);
-  };
-
-  const handlePointerCancel = () => {
-    dragRef.current.active = false;
-    setIsDragging(false);
-    setIsPointerHeld(false);
-    setDragOffset(0);
   };
 
   return (
     <Box
+      ref={sectionRef}
       id="projects"
       component="section"
       sx={{
-        py: { xs: 8, md: 12 },
-        bgcolor: "background.paper",
+        position: "relative",
+        bgcolor: palette.ink,
+        color: palette.inkText,
         overflow: "hidden",
+        py: { xs: 7, md: 10 },
+        borderTop: `1px solid ${palette.inkTextTint12}`,
       }}
     >
-      <Container maxWidth="lg">
-        <Stack alignItems="center" textAlign="center" spacing={1} mb={{ xs: 4, md: 6 }}>
-          <Typography variant="h2" sx={{ fontSize: { xs: "2.2rem", md: "3rem" } }}>
-            Products and systems I've helped bring to life.
-          </Typography>
-          <Typography variant="body1" color="text.secondary" maxWidth={560}>
-            Selected work presented as product stories: the problem, the solution,
-            my contribution and the technologies behind it.
-          </Typography>
-        </Stack>
+      <Box
+        aria-hidden
+        sx={{
+          position: "absolute",
+          left: "-8%",
+          top: `calc(${progress * 78}% + 40px)`,
+          width: "116%",
+          height: 70,
+          background: `linear-gradient(90deg, ${palette.transparent}, ${palette.blueTint28} 44%, ${palette.blueBright} 50%, ${palette.blueTint28} 56%, ${palette.transparent})`,
+          filter: "blur(18px)",
+          opacity: 0.75,
+          transform: "rotate(-2deg)",
+          transition: "top 120ms linear",
+          pointerEvents: "none",
+        }}
+      />
 
-        <Box
-          sx={{
-            position: "relative",
-            display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "1fr 64px" },
-            gap: { xs: 2, md: 2.5 },
-            alignItems: "center",
-          }}
-        >
+      <Box sx={{ px: { xs: 3, sm: 5, md: 7, lg: 10 }, mb: { xs: 5, md: 7 } }}>
+        <Stack direction="row" alignItems="flex-end" justifyContent="space-between" spacing={3}>
+          <Box>
+            <Typography
+              component="p"
+              sx={{
+                m: 0,
+                mb: 1.5,
+                fontFamily: `"Rubik Glitch", "Inter", "Helvetica Neue", Arial, sans-serif`,
+                color: palette.blue,
+                fontSize: 11,
+                fontWeight: 800,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+              }}
+            >
+              03 // Projects
+            </Typography>
+            <Typography
+              component="h2"
+              sx={{
+                m: 0,
+                maxWidth: "10ch",
+                fontSize: { xs: "3rem", sm: "4.5rem", md: "6.5rem" },
+                lineHeight: 0.88,
+                letterSpacing: "-0.07em",
+                textTransform: "uppercase",
+              }}
+            >
+              Selected works.
+            </Typography>
+          </Box>
+
+          <Stack direction="row" alignItems="center" spacing={2}>
+            <Typography
+              sx={{
+                display: { xs: "none", sm: "block" },
+                color: palette.inkMuted,
+                fontFamily: `"JetBrains Mono", monospace`,
+                fontSize: 10,
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+              }}
+            >
+              Swipe sideways
+            </Typography>
+            <Stack direction="row" spacing={1}>
+            <IconButton
+              aria-label="Previous project"
+              onClick={() => scrollRail("previous")}
+              sx={{
+                border: `1px solid ${palette.inkTextTint18}`,
+                color: palette.inkText,
+                transform: "rotate(180deg)",
+                "&:hover": { bgcolor: palette.inkRaised, borderColor: palette.blue },
+              }}
+            >
+              <ArrowForwardIcon />
+            </IconButton>
+            <IconButton
+              aria-label="Next project"
+              onClick={() => scrollRail("next")}
+              sx={{
+                bgcolor: palette.blue,
+                color: palette.ink,
+                "&:hover": { bgcolor: palette.blueBright },
+              }}
+            >
+              <ArrowForwardIcon />
+            </IconButton>
+          </Stack>
+        </Stack>
+        </Stack>
+      </Box>
+
+      <Box
+        ref={railRef}
+        sx={{
+          display: "flex",
+          gap: { xs: 2, md: 3 },
+          overflowX: "auto",
+          overflowY: "hidden",
+          pl: { xs: 3, sm: 5, md: 7, lg: 10 },
+          pr: { xs: 3, sm: 5, md: 7, lg: 10 },
+          py: { xs: 1.5, md: 2.5 },
+          scrollSnapType: "x mandatory",
+          scrollbarWidth: "thin",
+          scrollbarColor: `${palette.blue} ${palette.inkRaised}`,
+          "&::-webkit-scrollbar": { height: 6 },
+          "&::-webkit-scrollbar-track": { bgcolor: palette.inkRaised },
+          "&::-webkit-scrollbar-thumb": { bgcolor: palette.blue, borderRadius: 999 },
+        }}
+      >
+        {projects.map((project) => (
           <Box
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerCancel}
-            onMouseEnter={() => setIsMouseHovered(true)}
-            onMouseLeave={() => setIsMouseHovered(false)}
+            key={project.title}
             sx={{
               position: "relative",
-              width: "100%",
-              height: { xs: "min(72vh, 680px)", sm: "680px", md: "760px" },
-              minHeight: { xs: 560, sm: 680 },
-              borderRadius: { xs: 4, md: 5 },
-              overflow: "hidden",
-              cursor: isDragging ? "grabbing" : "grab",
-              touchAction: "pan-x",
-              userSelect: "none",
-              transform: `translateY(${dragOffset}px)`,
-              transition: isDragging
-                ? "none"
-                : "transform 320ms cubic-bezier(0.22, 1, 0.36, 1)",
-              backgroundImage:
-                `radial-gradient(circle at 18% 20%, ${palette.maroonTint24}, ${palette.transparent} 30%), radial-gradient(circle at 82% 78%, ${palette.navyTint38}, ${palette.transparent} 34%), url(${PROJECT_BACKGROUND_URL})`,
-              backgroundSize: "70% 70%, 75% 75%, cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-              boxShadow: `0 28px 80px ${palette.navyShadow18}`,
-              "&::before": {
-                content: '""',
-                position: "absolute",
-                inset: 0,
-                zIndex: 1,
-                backdropFilter: "blur(10px)",
-                WebkitBackdropFilter: "blur(10px)",
-                backgroundImage:
-                  `linear-gradient(180deg, ${palette.backgroundTint20}, ${palette.navyTint32}), radial-gradient(circle at 18% 20%, ${palette.maroonTint24}, ${palette.transparent} 30%), radial-gradient(circle at 82% 78%, ${palette.navyTint38}, ${palette.transparent} 34%)`,
-                backgroundSize: "cover, 70% 70%, 75% 75%",
-                backgroundPosition: "center, 18% 20%, 82% 78%",
-                backgroundRepeat: "no-repeat",
-                animation: `${frostedPulse} 8s ease-in-out infinite`,
+              flex: { xs: "0 0 calc(92vw - 24px)", sm: "0 0 78vw", md: "0 0 68vw", lg: "0 0 60vw" },
+              height: { xs: 440, sm: 470, md: 500 },
+              scrollSnapAlign: "start",
+              border: `1px solid ${palette.inkTextTint18}`,
+              bgcolor: palette.inkSoft,
+              overflow: "visible",
+              backgroundImage: `linear-gradient(145deg, ${palette.inkTextTint12}, ${palette.transparent} 34%)`,
+              backdropFilter: "blur(12px) saturate(125%)",
+              WebkitBackdropFilter: "blur(12px) saturate(125%)",
+              boxShadow: `inset 0 1px 0 ${palette.inkTextTint18}`,
+              transition: "border-color 260ms ease, transform 260ms ease, box-shadow 260ms ease",
+              "&:hover": {
+                borderColor: palette.blue,
+                transform: "translateY(-3px)",
+                boxShadow: `0 24px 80px ${palette.blueTint16}`,
+                animation: "cardPulse 1.8s ease-in-out infinite",
+              },
+              "@keyframes cardPulse": {
+                "0%, 100%": { boxShadow: `0 24px 80px ${palette.blueTint16}` },
+                "50%": { boxShadow: `0 24px 110px ${palette.blueTint28}` },
               },
             }}
           >
             <Box
               sx={{
-                position: "relative",
-                  zIndex: 2,
-                height: "100%",
-                display: "grid",
-                placeItems: "center",
-                p: { xs: 2.5, sm: 4, md: 6 },
+                position: "absolute",
+                inset: 0,
+                border: `1px solid ${palette.inkTextTint12}`,
+                background:
+                  `linear-gradient(135deg, ${palette.inkTint72} 0%, ${palette.blueTint28} 120%), url(${projectImages[project.title]})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                overflow: "hidden",
               }}
             >
-              <Paper
-                key={`${activeIndex}-${direction}`}
-                elevation={0}
-                onWheel={() => pauseWhileScrolling(2400)}
-                onScroll={() => pauseWhileScrolling(2400)}
-                onTouchStart={() => pauseWhileScrolling(2500)}
-                onTouchMove={() => pauseWhileScrolling(2500)}
-                onTouchEnd={() => pauseWhileScrolling(2500)}
+              <Typography
                 sx={{
-                  width: "min(720px, 88%)",
-                  maxHeight: "90%",
-                  overflowY: "auto",
-                  borderRadius: { xs: 3, md: 4 },
-                  bgcolor: palette.surfaceTint94,
-                  border: `1px solid ${palette.surfaceTint72}`,
-                  boxShadow: `0 18px 50px ${palette.navyShadow18}`,
-                  p: { xs: 3, sm: 4, md: 5 },
-                  color: "text.primary",
-                  textAlign: "left",
-                  scrollbarWidth: "none",
-                  animation: `${direction === "next" ? nextPage : previousPage} 420ms cubic-bezier(0.22, 1, 0.36, 1)`,
-                  "&::-webkit-scrollbar": {
-                    display: "none",
-                  },
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  p: 2,
+                  fontSize: 10,
+                  fontWeight: 800,
+                  letterSpacing: "0.16em",
+                  textTransform: "uppercase",
+                  color: palette.inkMuted,
                 }}
               >
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  justifyContent="space-between"
-                  spacing={2}
-                  mb={2.5}
-                >
-                  <Chip
-                    label={activeProject.number}
-                    size="small"
-                    color="primary"
-                    sx={{ fontWeight: 800, minWidth: 44 }}
-                  />
-
-                  <Typography variant="caption" color="text.secondary" fontWeight={700}>
-                    {activeIndex + 1} / {projects.length}
-                  </Typography>
-                </Stack>
-
-                <Typography
-                  variant="h3"
-                  sx={{
-                    fontSize: { xs: "1.75rem", sm: "2.25rem", md: "2.75rem" },
-                    lineHeight: 1.08,
-                    mb: 1,
-                  }}
-                >
-                  {activeProject.title}
-                </Typography>
-
-                <Typography
-                  variant="subtitle2"
-                  color="primary.main"
-                  fontWeight={700}
-                  mb={2}
-                >
-                  {activeProject.category}
-                </Typography>
-
-                <Typography
-                  variant="body1"
-                  color="text.secondary"
-                  sx={{
-                    lineHeight: 1.75,
-                    mb: 1.5,
-                    fontSize: { xs: "0.95rem", md: "1.05rem" },
-                  }}
-                >
-                  {activeProject.description}
-                </Typography>
-
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ lineHeight: 1.7, mb: 3 }}
-                >
-                  {activeProject.overview}
-                </Typography>
-
-                <Typography variant="subtitle1" fontWeight={800} mb={1}>
-                  {activeProject.highlightsLabel}
-                </Typography>
-                <Stack spacing={0.65} mb={3}>
-                  {activeProject.highlights.map((highlight) => (
-                    <Stack
-                      key={highlight}
-                      direction="row"
-                      spacing={1}
-                      alignItems="flex-start"
-                    >
-                      <FiberManualRecordIcon
-                        sx={{
-                          fontSize: 7,
-                          color: "primary.main",
-                          mt: "0.65em",
-                        }}
-                      />
-                      <Typography variant="body2" color="text.secondary" lineHeight={1.65}>
-                        {highlight}
-                      </Typography>
-                    </Stack>
-                  ))}
-                </Stack>
-
-                <Typography variant="subtitle1" fontWeight={800} mb={1}>
-                  {activeProject.contributionLabel}
-                </Typography>
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ lineHeight: 1.7, mb: 1.5 }}
-                >
-                  {activeProject.contribution}
-                </Typography>
-                <Stack spacing={0.65} mb={3}>
-                  {activeProject.contributionHighlights.map((contribution) => (
-                    <Stack
-                      key={contribution}
-                      direction="row"
-                      spacing={1}
-                      alignItems="flex-start"
-                    >
-                      <FiberManualRecordIcon
-                        sx={{
-                          fontSize: 7,
-                          color: "primary.main",
-                          mt: "0.65em",
-                        }}
-                      />
-                      <Typography variant="body2" color="text.secondary" lineHeight={1.65}>
-                        {contribution}
-                      </Typography>
-                    </Stack>
-                  ))}
-                </Stack>
-
-                {activeProject.impact && activeProject.impactLabel && (
-                  <Box mb={3}>
-                    <Typography variant="subtitle1" fontWeight={800} mb={1}>
-                      {activeProject.impactLabel}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary" lineHeight={1.7}>
-                      {activeProject.impact}
-                    </Typography>
-                  </Box>
-                )}
-
-                <Typography variant="subtitle2" fontWeight={800} mb={1}>
-                  Technologies
-                </Typography>
-                <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
-                  {activeProject.tags.map((tag) => (
-                    <TechChip key={tag} label={tag} />
-                  ))}
-                </Stack>
-              </Paper>
+                {project.number} / {project.category.split(" · ")[0]}
+              </Typography>
             </Box>
-          </Box>
 
-          <Stack
-            direction={{ xs: "row", md: "column" }}
-            spacing={1.5}
-            alignItems="center"
-            justifyContent={{ xs: "center", md: "flex-start" }}
-          >
-            <Stack
-              direction={{ xs: "row", md: "column" }}
-              spacing={0.75}
-              alignItems="center"
-              justifyContent="center"
-            >
-              {projects.map((project, index) => (
-                <Box
-                  component="button"
-                  key={project.title}
-                  type="button"
-                  aria-label={`Go to project ${index + 1}`}
-                  aria-current={index === activeIndex ? "page" : undefined}
-                  onClick={() => {
-                    if (index === activeIndex) {
-                      return;
-                    }
-                    setDirection(index > activeIndex ? "next" : "previous");
-                    setDragOffset(0);
-                    setActiveIndex(index);
-                  }}
-                  sx={{
-                    width: index === activeIndex ? 10 : 8,
-                    height: index === activeIndex ? 10 : 8,
-                    p: 0,
-                    border: 0,
-                    borderRadius: "50%",
-                    cursor: "pointer",
-                    bgcolor:
-                      index === activeIndex ? "primary.main" : palette.navyTint22,
-                    transition: "all 180ms ease",
-                  }}
-                />
-              ))}
-            </Stack>
-
-            <IconButton
-              aria-label="Next project"
-              onClick={() => moveToPage("next")}
+            <Box
               sx={{
-                width: 56,
-                height: 56,
-                bgcolor: "primary.main",
-                color: palette.surface,
-                boxShadow: `0 12px 32px ${palette.maroonTint28}`,
-                "&:hover": {
-                  bgcolor: "primary.dark",
-                  transform: "translateY(-2px)",
-                },
-                transition: "transform 180ms ease, background-color 180ms ease",
+                position: "absolute",
+                left: { xs: 12, md: 18 },
+                right: { xs: 12, md: 18 },
+                bottom: { xs: 12, md: 18 },
+                zIndex: 2,
+                p: { xs: 2.5, md: 3 },
+                border: `1px solid ${palette.inkTextTint18}`,
+                borderRadius: 2,
+                bgcolor: palette.inkTint88,
+                backgroundImage: `linear-gradient(145deg, ${palette.inkTextTint12}, ${palette.transparent} 45%)`,
+                backdropFilter: "blur(18px) saturate(150%)",
+                WebkitBackdropFilter: "blur(18px) saturate(150%)",
+                boxShadow: `inset 0 1px 0 ${palette.inkTextTint18}, 0 18px 50px ${palette.inkTint72}`,
               }}
             >
-              <ArrowDownwardIcon />
-            </IconButton>
-          </Stack>
-        </Box>
-      </Container>
+              <Typography
+                component="h3"
+                sx={{
+                  m: 0,
+                  mb: 1.5,
+                  fontSize: { xs: "2.2rem", md: "3.4rem" },
+                  lineHeight: 0.95,
+                  letterSpacing: "-0.06em",
+                }}
+              >
+                {project.title}
+              </Typography>
+              <Typography
+                sx={{
+                  maxWidth: 620,
+                  mb: 3,
+                  color: palette.inkMuted,
+                  lineHeight: 1.65,
+                  fontSize: { xs: "0.95rem", md: "1.05rem" },
+                }}
+              >
+                {project.description}
+              </Typography>
+              <Stack direction="row" spacing={0.75} useFlexGap flexWrap="wrap">
+                {project.tags.slice(0, 6).map((tag) => (
+                  <TechChip key={tag} label={tag} />
+                ))}
+              </Stack>
+            </Box>
+          </Box>
+        ))}
+      </Box>
     </Box>
   );
 }

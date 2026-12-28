@@ -1,20 +1,9 @@
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
-import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
-import DevicesIcon from "@mui/icons-material/Devices";
-import RocketLaunchIcon from "@mui/icons-material/RocketLaunch";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import Stack from "@mui/material/Stack";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import { services } from "../data/content";
-
-const serviceIcons = [
-  <DevicesIcon />,
-  <AutoAwesomeIcon />,
-  <RocketLaunchIcon />,
-];
+import { palette } from "../theme/theme";
 
 export default function Services() {
   return (
@@ -22,78 +11,104 @@ export default function Services() {
       id="services"
       component="section"
       sx={{
+        bgcolor: palette.ink,
+        color: palette.inkText,
+        px: { xs: 3, sm: 5, md: 7, lg: 10 },
         py: { xs: 8, md: 12 },
-        bgcolor: "background.default",
+        borderTop: `1px solid ${palette.inkTextTint12}`,
       }}
     >
-      <Container maxWidth="lg">
-        <Stack alignItems="center" textAlign="center" spacing={1.5} mb={{ xs: 4, md: 6 }}>
-          <Typography variant="h2" sx={{ fontSize: { xs: "2.2rem", md: "3rem" } }}>
-            What can we build together?
-          </Typography>
-          <Typography variant="body1" color="text.secondary" maxWidth={620}>
-            Whether you need a stronger digital presence, a better existing system or
-            a complete product, we can start with the need you have right now.
-          </Typography>
-        </Stack>
+      <Typography
+        component="p"
+        sx={{
+          m: 0,
+          mb: 2,
+          color: palette.blue,
+          fontSize: 11,
+          fontWeight: 800,
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+        }}
+      >
+        02 // Services
+      </Typography>
 
-        <Grid container spacing={3}>
-          {services.map((service, index) => (
-            <Grid item xs={12} md={4} key={service.title}>
-              <Paper
-                variant="outlined"
-                sx={{
-                  height: "100%",
-                  p: { xs: 3, md: 3.5 },
-                  borderRadius: 4,
-                  bgcolor: "background.paper",
-                  transition: "transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease",
-                  "&:hover": {
-                    transform: "translateY(-4px)",
-                    borderColor: "primary.main",
-                    boxShadow: 4,
-                  },
-                }}
-              >
-                <Box
-                  sx={{
-                    width: 48,
-                    height: 48,
-                    borderRadius: 2,
-                    display: "grid",
-                    placeItems: "center",
-                    mb: 2.5,
-                    bgcolor: "primary.main",
-                    color: "primary.contrastText",
-                  }}
-                >
-                  {serviceIcons[index]}
-                </Box>
+      <Stack
+        direction={{ xs: "column", lg: "row" }}
+        alignItems={{ xs: "flex-start", lg: "flex-end" }}
+        justifyContent="space-between"
+        gap={3}
+        mb={{ xs: 5, md: 7 }}
+      >
+        <Typography
+          component="h2"
+          sx={{
+            m: 0,
+            maxWidth: "10ch",
+            fontSize: { xs: "3.4rem", sm: "5rem", md: "7.5rem" },
+            lineHeight: 0.88,
+            letterSpacing: "-0.075em",
+            textTransform: "uppercase",
+          }}
+        >
+          What I build.
+        </Typography>
+        <Typography sx={{ maxWidth: 470, mb: 1, color: palette.inkMuted, lineHeight: 1.7 }}>
+          A stronger digital presence, a better existing system or a complete product.
+          Start with the need you have right now.
+        </Typography>
+      </Stack>
 
-                <Typography variant="h5" fontWeight={800} mb={1.5}>
-                  {service.title}
-                </Typography>
-                <Typography variant="body2" color="text.secondary" lineHeight={1.75} mb={2.5}>
-                  {service.description}
-                </Typography>
-
-                <Stack spacing={1}>
-                  {service.items.map((item) => (
-                    <Stack key={item} direction="row" spacing={1} alignItems="flex-start">
-                      <CheckCircleOutlineIcon
-                        sx={{ fontSize: 18, color: "primary.main", mt: "2px" }}
-                      />
-                      <Typography variant="body2" color="text.secondary">
-                        {item}
-                      </Typography>
-                    </Stack>
-                  ))}
-                </Stack>
-              </Paper>
-            </Grid>
-          ))}
-        </Grid>
-      </Container>
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
+          borderTop: `1px solid ${palette.inkTextTint18}`,
+          borderLeft: `1px solid ${palette.inkTextTint18}`,
+        }}
+      >
+        {services.map((service, index) => (
+          <Box
+            key={service.title}
+            sx={{
+              position: "relative",
+              minHeight: { xs: 280, md: 360 },
+              p: { xs: 3, md: 4 },
+              borderRight: `1px solid ${palette.inkTextTint18}`,
+              borderBottom: `1px solid ${palette.inkTextTint18}`,
+              overflow: "hidden",
+              bgcolor: palette.inkTint88,
+              backgroundImage: `linear-gradient(145deg, ${palette.inkTextTint12}, ${palette.transparent} 38%)`,
+              backdropFilter: "blur(14px) saturate(130%)",
+              WebkitBackdropFilter: "blur(14px) saturate(130%)",
+              boxShadow: `inset 0 1px 0 ${palette.inkTextTint18}`,
+              transition: "background 280ms ease, transform 280ms ease, box-shadow 280ms ease",
+              "&:hover": {
+                bgcolor: palette.inkRaised,
+                transform: "translateY(-5px)",
+                boxShadow: `inset 0 3px 0 ${palette.blue}, 0 20px 60px ${palette.blueTint08}`,
+              },
+              "&:focus-within": {
+                bgcolor: palette.inkRaised,
+                boxShadow: `inset 0 3px 0 ${palette.blue}`,
+              },
+            }}
+          >
+            <Stack direction="row" alignItems="flex-start" justifyContent="space-between" mb={5}>
+              <Typography sx={{ color: palette.blue, fontSize: 11, fontWeight: 800, letterSpacing: "0.16em" }}>
+                0{index + 1}
+              </Typography>
+              <ArrowOutwardIcon sx={{ color: palette.inkMuted, fontSize: 20 }} />
+            </Stack>
+            <Typography component="h3" sx={{ m: 0, mb: 2, maxWidth: "12ch", fontSize: { xs: "1.7rem", md: "2.2rem" }, lineHeight: 1, letterSpacing: "-0.04em" }}>
+              {service.title}
+            </Typography>
+            <Typography sx={{ maxWidth: 420, color: palette.inkMuted, lineHeight: 1.65, fontSize: "0.95rem" }}>
+              {service.description}
+            </Typography>
+          </Box>
+        ))}
+      </Box>
     </Box>
   );
 }
