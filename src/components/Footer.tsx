@@ -3,10 +3,11 @@ import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import { profile } from "../data/content";
+import { palette } from "../theme/theme";
 
 export default function Footer() {
   return (
-    <Box component="footer" sx={{ bgcolor: "background.default", borderTop: "1px solid", borderColor: "divider", py: 4 }}>
+    <Box component="footer" sx={{ bgcolor: palette.ink, color: palette.inkText, borderTop: `1px solid ${palette.inkTextTint12}`, py: 4, px: { xs: 1, md: 2 } }}>
       <Container maxWidth="lg">
         <Stack
           direction={{ xs: "column", sm: "row" }}
@@ -15,10 +16,10 @@ export default function Footer() {
           spacing={2}
         >
           <Box>
-            <Typography variant="subtitle1" fontWeight={800} sx={{ fontFamily: `"Playfair Display", serif` }}>
+            <Typography variant="subtitle1" fontWeight={850} sx={{ fontFamily: `"Inter", "Helvetica Neue", Arial, sans-serif`, letterSpacing: "-0.03em", textTransform: "uppercase" }}>
               {profile.name}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: palette.inkMuted }}>
               © {new Date().getFullYear()} {profile.name}. Built with technical rigor.
             </Typography>
           </Box>
@@ -29,8 +30,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               variant="body2"
-              color="text.secondary"
-              sx={{ textDecoration: "none", "&:hover": { color: "primary.main" } }}
+              sx={{ textDecoration: "none", color: palette.inkMuted, "&:hover": { color: palette.blue } }}
             >
               LinkedIn
             </Typography>
@@ -40,8 +40,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               variant="body2"
-              color="text.secondary"
-              sx={{ textDecoration: "none", "&:hover": { color: "primary.main" } }}
+              sx={{ textDecoration: "none", color: palette.inkMuted, "&:hover": { color: palette.blue } }}
             >
               GitHub
             </Typography>
